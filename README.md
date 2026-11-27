@@ -20,41 +20,140 @@ Until `app.py` exists, the results are reproduced by running the notebooks (see 
 
 ## Reproduce the results from a fresh clone
 
-### 1 · Requirements
+### 1 · Set up your machine
 
-- **Python 3.11 or later** (developed and tested with Python 3.14.4).
-- Git, and an internet connection for the first data download (about 265 MB).
-- About 1.5 GB of free RAM to load the two survey editions.
+You need **Python 3.11 or later**, **Git**, an internet connection for the first data download (about 265 MB) and
+a few GB of free disk space. The project is developed on **Windows with WSL 2 (Ubuntu)**: that is the recommended
+setup on Windows. macOS and Linux users can skip to step 1.2.
 
-### 2 · Install
+#### 1.1 · Windows: install WSL 2 and Ubuntu
+
+WSL (Windows Subsystem for Linux) runs a real Ubuntu inside Windows, so every command of this README works as
+written.
+
+1. Open **PowerShell as administrator** (Start menu → type *PowerShell* → right click → *Run as administrator*)
+   and run:
+
+   ```powershell
+   wsl --install
+   ```
+
+   This installs WSL 2 and Ubuntu. **Restart the computer** when asked.
+2. After the restart, open **Ubuntu** from the Start menu. The first launch asks for a Linux **username and
+   password** (independent from your Windows account; the password is asked by `sudo`, and nothing is displayed
+   while you type it).
+3. Check that the distribution runs on WSL **2**, from PowerShell:
+
+   ```powershell
+   wsl -l -v          # the VERSION column must show 2
+   wsl --set-version Ubuntu 2   # only if it shows 1
+   ```
+
+From now on, **every command is typed in the Ubuntu terminal**, not in PowerShell.
+
+> Work inside the Linux file system (`~/…`, i.e. `/home/<you>/…`), **not** under `/mnt/c/…`: files on the Windows
+> disk are much slower to read from WSL (the data are 265 MB) and can get Windows line endings. From Windows, the
+> Linux files are visible in the Explorer under `\\wsl$\Ubuntu\home\<you>`.
+
+#### 1.2 · Install Python and Git
+
+**Ubuntu / WSL / Debian:**
 
 ```bash
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip git
+python3 --version     # must print 3.11 or later
+git --version
+```
+
+**macOS** (with [Homebrew](https://brew.sh)): `brew install python git`, then use `python3` below.
+
+If `python3 --version` prints a version older than 3.11, install a newer one (Ubuntu:
+`sudo apt install python3.12 python3.12-venv`, then use `python3.12` instead of `python3` in step 1.4).
+
+Configure Git once, with the name and e-mail of your GitHub account:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+Cloning the repository works without logging in. To **push** your branch, log in to GitHub once, for example with
+the GitHub CLI: `sudo apt install -y gh` then `gh auth login` (choose *GitHub.com → HTTPS → Login with a web
+browser*).
+
+#### 1.3 · Clone the repository
+
+```bash
+mkdir -p ~/projets && cd ~/projets
 git clone https://github.com/alicemai/data_viz_project.git
 cd data_viz_project
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+```
+
+#### 1.4 · Create the virtual environment (`.venv`)
+
+The virtual environment keeps the project's packages apart from the system Python. It lives in the `.venv/`
+folder of the project and is **never committed** (it is in `.gitignore`): each member creates their own.
+
+```bash
+python3 -m venv .venv               # create it, once
+source .venv/bin/activate           # activate it
+python -m pip install --upgrade pip
+pip install -r requirements.txt     # pandas, numpy, matplotlib, streamlit, jupyter, ipykernel
+```
+
+Once activated, the prompt starts with `(.venv)` and `python` / `pip` are those of the project. Check the install:
+
+```bash
+python -c "import pandas, numpy, matplotlib, streamlit; print('Environment OK')"
+```
+
+Good habits:
+
+- **Activate the environment in every new terminal**, from the project root: `source .venv/bin/activate`.
+  Leave it with `deactivate`.
+- When a member adds a package to `requirements.txt`, run `pip install -r requirements.txt` again after `git pull`.
+- If the environment is broken, delete it and start step 1.4 again: `deactivate; rm -rf .venv`.
+
+#### 1.5 · Editor: VS Code (optional, recommended)
+
+1. On Windows, install [VS Code](https://code.visualstudio.com) and its **WSL** extension, then from the Ubuntu
+   terminal, in the project folder, run `code .`: VS Code opens the project inside WSL.
+2. Install the **Python** and **Jupyter** extensions (inside WSL: VS Code proposes it).
+3. `Ctrl+Shift+P` → *Python: Select Interpreter* → choose `./.venv/bin/python`. In a notebook, click
+   *Select Kernel* (top right) and choose the same `.venv`.
+
+#### 1.6 · Without WSL: native Windows (fallback)
+
+Install Python from [python.org](https://www.python.org/downloads/) (tick **Add python.exe to PATH**) and
+[Git for Windows](https://git-scm.com/download/win), then in PowerShell:
+
+```powershell
+git clone https://github.com/alicemai/data_viz_project.git
+cd data_viz_project
+py -m venv .venv
+.venv\Scripts\Activate.ps1          # if refused: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Versions used to produce the committed results (`pip freeze`), in case a newer release changes a behaviour:
+The other commands of this README are the same, with `\` instead of `/` in paths.
 
-| Package | Version |
+#### 1.7 · Common problems
+
+| Message | Fix |
 |---|---|
-| pandas | 3.1.1 |
-| numpy | 2.5.5 |
-| matplotlib | 3.11.2 |
-| streamlit | 1.67.0 |
-| jupyter | 1.1.1 |
-| ipykernel | 7.4.0 |
+| `The virtual environment was not created successfully because ensurepip is not available` | `sudo apt install python3-venv` (or `python3.X-venv` for your version), then `rm -rf .venv` and step 1.4 again |
+| `error: externally-managed-environment` | the `.venv` is not activated: `source .venv/bin/activate` |
+| `python: command not found` | outside the `.venv`, Ubuntu only knows `python3`; activate the `.venv` |
+| `ModuleNotFoundError: No module named 'src'` or `'pandas'` | activate the `.venv`, launch from the project root, and in Jupyter/VS Code select the `.venv` kernel |
+| Very slow loading of the data | the project is under `/mnt/c/…`: clone it again under `~/` |
+| `wsl --install` shows the help text only | WSL is already installed: run `wsl --install -d Ubuntu` |
 
-To install exactly these versions:
-`pip install pandas==3.1.1 numpy==2.5.5 matplotlib==3.11.2 streamlit==1.67.0 jupyter==1.1.1 ipykernel==7.4.0`.
-
-### 3 · Download the data
+### 2 · Download the data
 
 ```bash
-python scripts/download_data.py --with-2025
+python scripts/download_data.py --with-2025     # with the .venv activated
 ```
 
 The data are **never committed** (`data/` is in `.gitignore`). The script downloads the survey answers and
@@ -74,9 +173,10 @@ match is deleted and the script stops: everyone in the group therefore works on 
 not downloaded again, only checked. The notebooks also call the same check (`load_survey` → `fetch`), so a missing
 file is downloaded on first use.
 
-### 4 · Run the notebooks
+### 3 · Run the notebooks
 
-Register the virtual environment as a Jupyter kernel once, then open Jupyter from the project root:
+With the `.venv` activated, register it as a Jupyter kernel once, then open Jupyter from the project root
+(in WSL, open the `http://localhost:8888/lab?token=…` link it prints in your Windows browser):
 
 ```bash
 python -m ipykernel install --user --name dataviz-so --display-name "Python (dataviz-so)"
@@ -107,7 +207,7 @@ They write their outputs, never committed, into `outputs/`:
 The results are deterministic: no sampling and no random step, so the same data and the same code give the same
 tables and figures.
 
-### 5 · Run the app *(once `app.py` exists)*
+### 4 · Run the app *(once `app.py` exists)*
 
 ```bash
 streamlit run app.py
