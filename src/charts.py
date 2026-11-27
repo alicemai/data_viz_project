@@ -1,0 +1,98 @@
+"""Figures shared by the notebooks and the app. Matplotlib only, no Streamlit inside.
+
+The five gestures of the course are built in: a title that claims (passed by the caller),
+grey for context and one colour for the message, direct values, decluttering, and a caption
+with the population.
+"""
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter
+
+GREY = "#B8BCC4"
+ACCENT = "#C2410C"
+INK = "#1F2937"
+
+
+def declutter(ax):
+    """Remove the borders and ticks that carry no information."""
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(left=False)
+    ax.grid(False)
+
+
+def add_caption(fig, caption):
+    """Source and population line under the figure."""
+    fig.text(0.01, -0.02, caption, fontsize=8, color="#666666", ha="left", va="top", wrap=True)
+
+
+def barh_shares(table, title, caption, highlight=None, value="share", fmt="{:.0%}", xlabel="Share of respondents"):
+    """Horizontal bars of a share_table / mean_by result, with direct values and n on each bar."""
+    data = table.iloc[::-1]
+    labels = [str(i) for i in data.index]
+    colours = [ACCENT if (highlight is not None and str(i) in highlight) else GREY for i in data.index]
+    fig, ax = plt.subplots(figsize=(9, 0.42 * len(data) + 1.4), layout="constrained")
+    bars = ax.barh(labels, data[value].to_numpy(), color=colours)
+    ax.bar_label(bars, labels=[f"{fmt.format(v)}  (n = {n})" for v, n in zip(data[value], data["n"])],
+                 padding=3, fontsize=8)
+    ax.set_title(title, loc="left", fontsize=12, fontweight="bold", color=INK)
+    ax.set(xlabel=xlabel, xlim=(0, data[value].max() * 1.35))
+    if "%" in fmt:
+        ax.xaxis.set_major_formatter(PercentFormatter(1.0))
+    declutter(ax)
+    add_caption(fig, caption)
+    return fig
+
+
+def bars_by_group(table, title, caption, value="mean", highlight=None, ylabel="Mean satisfaction (0-10)", ylim=(0, 10), fmt="{:.1f}"):
+    """Vertical bars of a mean_by result; groups below MIN_N are drawn hatched."""
+    labels = [str(i) for i in table.index]
+    colours = [ACCENT if (highlight is not None and str(i) in highlight) else GREY for i in table.index]
+    fig, ax = plt.subplots(figsize=(9, 4), layout="constrained")
+    bars = ax.bar(labels, table[value].to_numpy(), color=colours)
+    if "enough_n" in table:
+        for bar, ok in zip(bars, table["enough_n"]):
+            if not ok:
+                bar.set_hatch("//")
+                bar.set_alpha(0.5)
+    ax.bar_label(bars, labels=[f"{fmt.format(v)}\n(n = {n})" for v, n in zip(table[value], table["n"])],
+                 padding=3, fontsize=8)
+    ax.set_title(title, loc="left", fontsize=12, fontweight="bold", color=INK)
+    ax.set(ylabel=ylabel, ylim=ylim)
+    ax.tick_params(axis="x", labelsize=8)
+    declutter(ax)
+    add_caption(fig, caption)
+    return fig
+
+
+def histogram(series, title, caption, bins=20, xlabel="", clip=None, colour=GREY):
+    """Distribution of a numeric column."""
+    data = series.dropna()
+    if clip is not None:
+        data = data.clip(upper=clip)
+    fig, ax = plt.subplots(figsize=(9, 3.6), layout="constrained")
+    ax.hist(data, bins=bins, color=colour)
+    ax.set_title(title, loc="left", fontsize=12, fontweight="bold", color=INK)
+    ax.set(xlabel=xlabel, ylabel="Respondents")
+    declutter(ax)
+    add_caption(fig, caption)
+    return fig
+
+
+def stacked_shares(table, title, caption, colours=None):
+    """100% stacked horizontal bars of a crosstab_shares result (one bar per row group)."""
+    data = table.drop(columns="n").iloc[::-1]
+    fig, ax = plt.subplots(figsize=(10, 0.5 * len(data) + 1.8), layout="constrained")
+    left = None
+    palette = colours or ["#1F4E79", "#4F81BD", "#B8BCC4", "#F4B183", "#C2410C", "#7F3F00", "#888888"]
+    for k, col in enumerate(data.columns):
+        vals = data[col].to_numpy()
+        ax.barh([f"{i} (n = {n})" for i, n in zip(data.index, table["n"].iloc[::-1])], vals,
+                left=left, color=palette[k % len(palette)], label=str(col))
+        left = vals if left is None else left + vals
+    ax.set_title(title, loc="left", fontsize=12, fontweight="bold", color=INK)
+    ax.set(xlabel="Share of respondents in the group", xlim=(0, 1))
+    ax.xaxis.set_major_formatter(PercentFormatter(1.0))
+    ax.legend(loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=8, frameon=False)
+    declutter(ax)
+    add_caption(fig, caption)
+    return fig
