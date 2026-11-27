@@ -18,6 +18,45 @@ Final project, ECE Data Visualisation. Group of five.
 
 Until `app.py` exists, the results are reproduced by running the notebooks (see below).
 
+## Project structure
+
+```text
+data_viz_project/
+├── README.md                    this file: project, rules, Git workflow, how to reproduce
+├── requirements.txt             Python packages to install in the .venv
+├── .gitignore                   what Git never tracks: data/, outputs/, .venv/, caches
+│
+├── scripts/                     command-line tools, run from the project root
+│   └── download_data.py         downloads the survey files into data/ and checks their checksums
+│
+├── src/                         the project's Python code, shared by the notebooks and the app (no Streamlit inside)
+│   ├── __init__.py              makes src importable as a package (from src.data import …)
+│   ├── data.py                  where the data come from: archive URL, SHA-256 checksums, download and loading
+│   ├── population.py            who is analysed: columns loaded, population rules, short labels, 2025 → 2026 harmonisation
+│   ├── charts.py                shared figures (matplotlib): colours, direct values, caption with population and n
+│   └── logic/                   calculations: functions that take the population and return tables with their count n
+│       ├── __init__.py          makes src.logic importable
+│       ├── common.py            calculations reused by every axis (shares, means by group, crosstabs, MIN_N filter)
+│       ├── dashboard.py         indicators of the main dashboard, reused by the axes (satisfaction, ESN, late context)
+│       ├── axis2_conditions.py  axis 2 · work conditions (setting, organisation size, industry, ESN)
+│       └── axis5_information.py axis 5 · information, context and learning
+│
+├── notebooks/                   exploration and checks, one notebook per part; run them from top to bottom
+│   ├── 00_common_core.ipynb     shared frame, data checks, population, 2025 ↔ 2026 harmonisation, plan of the axes
+│   ├── axis_2_conditions.ipynb  axis 2: exploration, logic, tests, views, evidence table
+│   └── axis_5_information.ipynb axis 5: same structure
+│
+├── data/                        survey files (CSV), created by scripts/download_data.py, never committed
+├── outputs/                     results written by the notebooks, never committed
+│   ├── core/                    outputs of 00_common_core
+│   └── axis_N/                  per axis: journal.csv, figure_*.png, evidence_axis_N.csv
+└── .venv/                       each member's virtual environment (Python and packages), never committed
+```
+
+Planned, not created yet: `app.py` (home page of the Streamlit app), `pages/` (one Streamlit page per axis,
+e.g. `pages/5_Axis_5_Information.py`), `src/app_utils.py` (Streamlit helpers: data cache, shared filters,
+population banner), `docs/` (`ARCHITECTURE.md`, `HARMONISATION.md`), and the logic and notebooks of axes 1, 3 and 4.
+
 ## Where the rules live
 
 Every analysis choice is written once, in code, and reused by the notebooks and the app. Change the value there,
