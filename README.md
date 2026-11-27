@@ -18,6 +18,58 @@ Final project, ECE Data Visualisation. Group of five.
 
 Until `app.py` exists, the results are reproduced by running the notebooks (see below).
 
+## Where the rules live
+
+Every analysis choice is written once, in code, and reused by the notebooks and the app. Change the value there,
+never filter the data by hand in a notebook.
+
+| Rule | Where |
+|---|---|
+| Data sources, checksums, data folder | `src/data.py` (`REPOSITORY`, `FILES`, `DATA_DIR`) |
+| Columns loaded from each edition | `src/population.py` (`COLUMNS_2026`, `COLUMNS_2025`) |
+| Population: scope (France / Europe / World), employment, satisfaction answered | `src/population.py` (`build_population`, `exclusion_chain`) |
+| Minimum count before a share is shown (`MIN_N = 30`) | `src/population.py` |
+| Low satisfaction threshold (score ≤ 5 / 10), short labels, experience bands | `src/population.py` |
+| 2025 → 2026 harmonisation (renamed columns, `ICorPM` regrouping, `Industry` dropped) | `src/population.py` (`harmonise_2025`, `harmonise_icorpm`) |
+| Shared calculations, always returned with their count `n` | `src/logic/common.py` |
+| Figures (colours, captions with population and `n`) | `src/charts.py` |
+
+No module in `src/` imports Streamlit: the notebooks and the app use the same code.
+
+## The five axes
+
+| Axis | Owner | Branch | Notebook | Logic | Page |
+|---|---|---|---|---|---|
+| 1 · Who are the developers | ... | `axis-1` | `notebooks/axis_1_profiles.ipynb` | `src/logic/axis1_profiles.py` | `pages/1_Axis_1_Profiles.py` |
+| 2 · Work conditions | ... | `axis-2` | `notebooks/axis_2_conditions.ipynb` | `src/logic/axis2_conditions.py` | `pages/2_Axis_2_Work_conditions.py` |
+| 3 · Satisfaction | ... | `axis-3` | `notebooks/axis_3_satisfaction.ipynb` | `src/logic/axis3_satisfaction.py` | `pages/3_Axis_3_Satisfaction.py` |
+| 4 · What helps, what hinders | ... | `axis-4` | `notebooks/axis_4_ease_difficulty.ipynb` | `src/logic/axis4_ease_difficulty.py` | `pages/4_Axis_4_Ease_and_difficulty.py` |
+| 5 · Information and learning | ... | `axis-5` | `notebooks/axis_5_information.ipynb` | `src/logic/axis5_information.py` | `pages/5_Axis_5_Information.py` |
+
+## Working with Git
+
+- The common core (`src/data.py`, `src/population.py`, `src/logic/common.py`, `src/charts.py`,
+  `notebooks/00_common_core.ipynb`, and later `src/app_utils.py`, `app.py`, `docs/`) is built together on `main`.
+- Each axis lives on its own branch, carried by one member, then is merged into `main` through a pull request:
+
+```bash
+git switch main && git pull
+git switch -c axis-3
+# work on notebooks/axis_3_…, src/logic/axis3_…, pages/3_…
+git add notebooks/axis_3_satisfaction.ipynb src/logic/axis3_satisfaction.py pages/3_Axis_3_Satisfaction.py
+git commit -m "Axis 3: satisfaction by work setting"
+git push -u origin axis-3
+```
+
+Before opening the pull request, check that the axis notebook runs from top to bottom on a fresh kernel
+(`jupyter nbconvert --execute`, see above) and that any new package is added to `requirements.txt`.
+Never commit `data/`, `outputs/` or `.venv/`.
+
+## Data
+
+Stack Overflow Developer Survey 2026 and 2025, ODbL licence. Respondents selected themselves: the shares shown
+in the app describe the respondents, not all developers.
+
 ## Reproduce the results from a fresh clone
 
 ### 1 · Set up your machine
@@ -212,55 +264,3 @@ tables and figures.
 ```bash
 streamlit run app.py
 ```
-
-## Where the rules live
-
-Every analysis choice is written once, in code, and reused by the notebooks and the app. Change the value there,
-never filter the data by hand in a notebook.
-
-| Rule | Where |
-|---|---|
-| Data sources, checksums, data folder | `src/data.py` (`REPOSITORY`, `FILES`, `DATA_DIR`) |
-| Columns loaded from each edition | `src/population.py` (`COLUMNS_2026`, `COLUMNS_2025`) |
-| Population: scope (France / Europe / World), employment, satisfaction answered | `src/population.py` (`build_population`, `exclusion_chain`) |
-| Minimum count before a share is shown (`MIN_N = 30`) | `src/population.py` |
-| Low satisfaction threshold (score ≤ 5 / 10), short labels, experience bands | `src/population.py` |
-| 2025 → 2026 harmonisation (renamed columns, `ICorPM` regrouping, `Industry` dropped) | `src/population.py` (`harmonise_2025`, `harmonise_icorpm`) |
-| Shared calculations, always returned with their count `n` | `src/logic/common.py` |
-| Figures (colours, captions with population and `n`) | `src/charts.py` |
-
-No module in `src/` imports Streamlit: the notebooks and the app use the same code.
-
-## The five axes
-
-| Axis | Owner | Branch | Notebook | Logic | Page |
-|---|---|---|---|---|---|
-| 1 · Who are the developers | ... | `axis-1` | `notebooks/axis_1_profiles.ipynb` | `src/logic/axis1_profiles.py` | `pages/1_Axis_1_Profiles.py` |
-| 2 · Work conditions | ... | `axis-2` | `notebooks/axis_2_conditions.ipynb` | `src/logic/axis2_conditions.py` | `pages/2_Axis_2_Work_conditions.py` |
-| 3 · Satisfaction | ... | `axis-3` | `notebooks/axis_3_satisfaction.ipynb` | `src/logic/axis3_satisfaction.py` | `pages/3_Axis_3_Satisfaction.py` |
-| 4 · What helps, what hinders | ... | `axis-4` | `notebooks/axis_4_ease_difficulty.ipynb` | `src/logic/axis4_ease_difficulty.py` | `pages/4_Axis_4_Ease_and_difficulty.py` |
-| 5 · Information and learning | ... | `axis-5` | `notebooks/axis_5_information.ipynb` | `src/logic/axis5_information.py` | `pages/5_Axis_5_Information.py` |
-
-## Working with Git
-
-- The common core (`src/data.py`, `src/population.py`, `src/logic/common.py`, `src/charts.py`,
-  `notebooks/00_common_core.ipynb`, and later `src/app_utils.py`, `app.py`, `docs/`) is built together on `main`.
-- Each axis lives on its own branch, carried by one member, then is merged into `main` through a pull request:
-
-```bash
-git switch main && git pull
-git switch -c axis-3
-# work on notebooks/axis_3_…, src/logic/axis3_…, pages/3_…
-git add notebooks/axis_3_satisfaction.ipynb src/logic/axis3_satisfaction.py pages/3_Axis_3_Satisfaction.py
-git commit -m "Axis 3: satisfaction by work setting"
-git push -u origin axis-3
-```
-
-Before opening the pull request, check that the axis notebook runs from top to bottom on a fresh kernel
-(`jupyter nbconvert --execute`, see above) and that any new package is added to `requirements.txt`.
-Never commit `data/`, `outputs/` or `.venv/`.
-
-## Data
-
-Stack Overflow Developer Survey 2026 and 2025, ODbL licence. Respondents selected themselves: the shares shown
-in the app describe the respondents, not all developers.
