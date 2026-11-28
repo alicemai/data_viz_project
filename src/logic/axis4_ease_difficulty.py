@@ -1,6 +1,4 @@
-"""Axis 4 · What makes the job easier, or harder. Owner: ...
-
-Logic only (no Streamlit): each function takes the population and returns a table with its count.
+"""Axis 4 · What makes the job easier, or harder. Owner: Alice
 """
 import pandas as pd
 
