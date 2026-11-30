@@ -1,14 +1,14 @@
-"""Axis 4 · What makes the job easier, or harder. Owner: ... (branch axis-4)"""
+"""Axis 4: What makes the job easier, or harder. Owner: ALice"""
 import streamlit as st
 from src import charts
 from src.app_utils import caption_for, get_population, population_banner, shared_filters, show_figure
 from src.logic import axis4_ease_difficulty as logic
 
-st.set_page_config(page_title="Axis 4 · What helps, what hinders", page_icon="⚖️", layout="wide")
+st.set_page_config(page_title="Axis 4: What helps, what hinders", page_icon="⚖️", layout="wide")
 scope, employment = shared_filters()
 pop = get_population(2026, scope, employment)
 
-st.title("Axis 4 · What makes the job easier, or harder")
+st.title("Axis 4: What makes the job easier, or harder")
 population_banner(pop)
 
 st.session_state.setdefault("axis4_kind", "Harder")
@@ -29,4 +29,4 @@ if len(ai):
 else:
     st.warning("Fewer than 30 respondents for every factor: widen the population.")
 
-st.markdown("**So what?** *(owner)* What this axis tells the HR director, in one sentence.")
+st.markdown("**So what?** What this axis tells the HR director, in one sentence.")

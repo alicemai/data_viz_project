@@ -89,8 +89,7 @@ def shared_filters():
 # ---------------------------------------------------------------------------
 def population_banner(df, year=YEAR):
     """The population of the page, above its figures."""
-    st.info(describe_population(year, st.session_state["scope"], st.session_state["employment"], n=len(df)),
-            icon="👥")
+    st.info(describe_population(year, st.session_state["scope"], st.session_state["employment"], n=len(df)))
 
 
 def caption_for(n, year=YEAR, note=None):
