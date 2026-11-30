@@ -96,3 +96,58 @@ def stacked_shares(table, title, caption, colours=None):
     declutter(ax)
     add_caption(fig, caption)
     return fig
+
+
+def dot_plot(table, columns, title, caption, colours=None, reference=None, reference_label=None,
+             fmt="{:.1f}", xlabel="", xlim=None):
+    """One row per group, one dot per column (e.g. a gap, or two shares to compare), values written next to the dots.
+
+    `reference` draws a coloured vertical line (e.g. the overall gap). The caller passes only the rows
+    with enough respondents, and puts the counts in the row labels (index).
+    """
+    data = table.iloc[::-1]
+    labels = [str(i) for i in data.index]
+    palette = colours or ([GREY] if len(columns) == 1 else [GREY, ACCENT])
+    fig, ax = plt.subplots(figsize=(9, 0.45 * len(data) + 1.6), layout="constrained")
+    if len(columns) == 2:
+        ax.hlines(labels, data[columns[0]], data[columns[1]], color="#DDDDDD", linewidth=2, zorder=1)
+    for col, colour in zip(columns, palette):
+        ax.scatter(data[col], labels, color=colour, s=55, zorder=3, label=str(col))
+        for y, v in zip(labels, data[col]):
+            ax.annotate(fmt.format(v), (v, y), textcoords="offset points", xytext=(0, 7), ha="center",
+                        fontsize=8, color=colour if colour != GREY else "#555555")
+    if reference is not None:
+        ax.axvline(reference, color=ACCENT, linewidth=1.5, zorder=2)
+        if reference_label:
+            ax.annotate(reference_label, xy=(reference, 0), xycoords=("data", "axes fraction"), xytext=(6, 4),
+                        textcoords="offset points", color=ACCENT, fontsize=9)
+    ax.set_title(title, loc="left", fontsize=12, fontweight="bold", color=INK)
+    ax.set(xlabel=xlabel)
+    if xlim is not None:
+        ax.set_xlim(*xlim)
+    if "%" in fmt:
+        ax.xaxis.set_major_formatter(PercentFormatter(1.0))
+    if len(columns) > 1:
+        ax.legend(loc="lower right", fontsize=8, frameon=False)
+    declutter(ax)
+    add_caption(fig, caption)
+    return fig
+
+
+def small_multiples_shares(groups, title, caption, colours=None, xlabel="", ylabel="Share of the group"):
+    """Side-by-side bars of value shares, one panel per group, on a common vertical scale (sharey=True).
+
+    `groups` maps a panel title (with its n) to a Series of shares indexed by the values, in order.
+    """
+    palette = colours or [GREY, ACCENT]
+    fig, axes = plt.subplots(1, len(groups), figsize=(5 * len(groups), 3.6), layout="constrained", sharey=True)
+    for k, (ax, (name, shares)) in enumerate(zip(axes, groups.items())):
+        ax.bar([str(i) for i in shares.index], shares.to_numpy(), color=palette[k % len(palette)])
+        ax.set_title(name, loc="left", fontsize=10, color=INK)
+        ax.set(xlabel=xlabel)
+        ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+        declutter(ax)
+    axes[0].set(ylabel=ylabel)
+    fig.suptitle(title, x=0.01, ha="left", fontsize=12, fontweight="bold", color=INK)
+    add_caption(fig, caption)
+    return fig
