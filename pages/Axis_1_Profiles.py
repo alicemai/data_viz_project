@@ -26,12 +26,11 @@ show_figure(
     )
 )
 
-# Profile selected by the user
 PROFILES = {
     "Experience": "experience",
     "Age": "Age",
     "Education": "Education",
-    "Gender": "Gender"
+    "Gender": "Gender",
 }
 
 st.session_state.setdefault("axis1_profile", "Experience")
@@ -39,7 +38,7 @@ st.session_state.setdefault("axis1_profile", "Experience")
 profile = st.selectbox(
     "Profile to describe",
     list(PROFILES),
-    key="axis1_profile"
+    key="axis1_profile",
 )
 
 col = PROFILES[profile]
@@ -48,7 +47,7 @@ table = {
     "experience": logic.experience_distribution,
     "Age": logic.age_distribution,
     "Education": logic.education_distribution,
-    "Gender": logic.gender_distribution
+    "Gender": logic.gender_distribution,
 }[col](pop)
 
 sat = logic.satisfaction_by_profile(pop, col)
@@ -60,7 +59,7 @@ with left:
         charts.barh_shares(
             table,
             f"Respondents by {profile.lower()}",
-            caption_for(table.attrs["n_answered"])
+            caption_for(table.attrs["n_answered"]),
         )
     )
 
@@ -71,10 +70,13 @@ with right:
             f"Satisfaction by {profile.lower()}",
             caption_for(
                 sat.attrs["n_answered"],
-                note="hatched: fewer than 30 respondents"
-            )
+                note="hatched: fewer than 30 respondents",
+            ),
         )
     )
+    if (sat["n"] < 30).any():
+            st.warning("⚠️ Some groups have fewer than 30 respondents. Hatched bars should be interpreted with caution.")
+    
 
 st.markdown(
     "**So what?** Full-stack developers are the largest group in the survey. "
