@@ -57,17 +57,17 @@ with right:
 st.divider()
 st.subheader("Go deeper: five axes")
 AXES = [
-    ("pages/1_Axis_1_Profiles.py", "1 · Who are the developers"),
-    ("pages/2_Axis_2_Work_conditions.py", "2 · Work conditions"),
-    ("pages/3_Axis_3_Satisfaction.py", "3 · Satisfaction"),
-    ("pages/4_Axis_4_Ease_and_difficulty.py", "4 · What helps, what hinders"),
-    ("pages/5_Axis_5_Information.py", "5 · Information and learning"),
+    ("pages/1_Axis_1_Profiles.py", "1 Who are the developers"),
+    ("pages/2_Axis_2_Work_conditions.py", "2 Work conditions"),
+    ("pages/3_Axis_3_Satisfaction.py", "3 Satisfaction"),
+    ("pages/4_Axis_4_Ease_and_difficulty.py", "4 What helps, what hinders"),
+    ("pages/5_Axis_5_Information.py", "5 Information and learning"),
 ]
-for col, (page, label, icon) in zip(st.columns(5), AXES):
+for col, (page, label) in zip(st.columns(5), AXES):
     if (Path(__file__).parent / page).exists():
-        col.page_link(page, label=label, icon=icon)
+        col.page_link(page, label=label)
     else:  # the axis has not been merged into main yet
-        col.markdown(f"{icon} {label}  \n*coming soon*")
+        col.markdown(f"{label}  \n*coming soon*")
 
 with st.expander("Method and limits"):
     st.markdown(
