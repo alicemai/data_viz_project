@@ -40,4 +40,8 @@ if st.toggle("Compare with 2025", key="axis3_compare"):
                                      f"n = {years.loc['2025', 'n']:,} (2025), {years.loc['2026', 'n']:,} (2026) · "
                                      "self-selected respondents: a change of respondents can move the mean"))
 
-st.markdown("**So what?** *(owner)* What this axis tells the HR director, in one sentence.")
+st.markdown("**So what?** Satisfaction is fairly high (about 7 out of 10), but one respondent in five gives 5 or less, "
+            "and this share rose between 2025 and 2026 in the default view. Work setting, organisation size and "
+            "experience move the mean by less than one point: the dissatisfied are spread across every profile, "
+            "so the HR director should ask each consultant directly rather than target one group. "
+            "*Self-selected respondents: the respondents change from one year to the next.*")
