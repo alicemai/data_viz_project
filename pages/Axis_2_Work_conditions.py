@@ -28,4 +28,8 @@ cross = logic.setting_esn_vs_others(pop)
 show_figure(charts.stacked_shares(cross, "Work setting: ESN compared with other industries",
                                   caption_for(cross.attrs["n_answered"], note="respondents who gave industry and setting")))
 
-st.markdown("**So what?** *(owner)* What this axis tells the HR director, in one sentence.")
+st.markdown("**So what?** In France, ESN respondents work fully remote less often than the others "
+            "(14% vs 22%), and the gap holds at comparable experience. Juniors are the least flexible: "
+            "42% of those with 0-4 years work fully in-person. Offering more remote work, starting with "
+            "juniors, is a retention lever an ESN could test (an association in a self-selected survey, "
+            "not a demonstrated cause).")

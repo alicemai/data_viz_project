@@ -57,11 +57,11 @@ with right:
 st.divider()
 st.subheader("Go deeper: five axes")
 AXES = [
-    ("pages/1_Axis_1_Profiles.py", "1 Who are the developers"),
-    ("pages/2_Axis_2_Work_conditions.py", "2 Work conditions"),
-    ("pages/3_Axis_3_Satisfaction.py", "3 Satisfaction"),
-    ("pages/4_Axis_4_Ease_and_difficulty.py", "4 What helps, what hinders"),
-    ("pages/5_Axis_5_Information.py", "5 Information and learning"),
+    ("pages/Axis_1_Profiles.py", "1 Who are the developers"),
+    ("pages/Axis_2_Work_conditions.py", "2 Work conditions"),
+    ("pages/Axis_3_Satisfaction.py", "3 Satisfaction"),
+    ("pages/Axis_4_Ease_and_difficulty.py", "4 What helps, what hinders"),
+    ("pages/Axis_5_Information.py", "5 Information and learning"),
 ]
 for col, (page, label) in zip(st.columns(5), AXES):
     if (Path(__file__).parent / page).exists():
