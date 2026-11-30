@@ -29,4 +29,4 @@ if len(ai):
 else:
     st.warning("Fewer than 30 respondents for every factor: widen the population.")
 
-st.markdown("**So what?** What this axis tells the HR director, in one sentence.")
+st.markdown("**So what?** What makes developers' jobs harder is mostly how work is organised (not enough time or staff, unclear priorities, inefficient processes) more than the technology itself, and about a third of those who name these problems link them to AI, so clear priorities and enough capacity should come before, or alongside, any AI rollout.")
