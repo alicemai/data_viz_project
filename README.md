@@ -11,51 +11,62 @@ Final project, ECE Data Visualisation. Group of five.
 | Part | Status |
 |---|---|
 | Common core: `src/data.py`, `src/population.py`, `src/logic/common.py`, `src/charts.py`, `notebooks/00_common_core.ipynb` | done |
-| Axis 2 · Work conditions: `notebooks/axis_2_conditions.ipynb`, `src/logic/axis2_conditions.py` | notebook and logic done, page to do |
-| Axes 1, 3, 4, 5 | to do |
-| Streamlit app: `app.py`, `pages/`, `src/app_utils.py` | to do |
+| Axes 1, 2, 3, 4, 5: notebooks, logic and Streamlit pages | files present; validation and integration in progress |
+| Streamlit app: `app.py`, `pages/`, `src/app_utils.py` | app files present; integration in progress |
 | Documentation: `docs/ARCHITECTURE.md`, `docs/HARMONISATION.md` | to do |
-
-Until `app.py` exists, the results are reproduced by running the notebooks (see below).
 
 ## Project structure
 
 ```text
 data_viz_project/
-├── README.md                    this file: project, rules, Git workflow, how to reproduce
-├── requirements.txt             Python packages to install in the .venv
-├── .gitignore                   what Git never tracks: data/, outputs/, .venv/, caches
+├── .venv/                                      local virtual environment
+├── README.md                                   project docs
+├── requirements.txt                            Python dependencies
+├── .gitignore                                  ignored files
+├── app.py                                      Streamlit entry point
 │
-├── scripts/                     command-line tools, run from the project root
-│   └── download_data.py         downloads the survey files into data/ and checks their checksums
+├── scripts/                                    command-line tools
+│   └── download_data.py                        downloads survey data
 │
-├── src/                         the project's Python code, shared by the notebooks and the app (no Streamlit inside)
-│   ├── __init__.py              makes src importable as a package (from src.data import …)
-│   ├── data.py                  where the data come from: archive URL, SHA-256 checksums, download and loading
-│   ├── population.py            who is analysed: columns loaded, population rules, short labels, 2025 → 2026 harmonisation
-│   ├── charts.py                shared figures (matplotlib): colours, direct values, caption with population and n
-│   └── logic/                   calculations: functions that take the population and return tables with their count n
-│       ├── __init__.py          makes src.logic importable
-│       ├── common.py            calculations reused by every axis (shares, means by group, crosstabs, MIN_N filter)
-│       ├── dashboard.py         indicators of the main dashboard, reused by the axes (satisfaction, ESN, late context)
-│       ├── axis2_conditions.py  axis 2 · work conditions (setting, organisation size, industry, ESN)
-│       └── axis5_information.py axis 5 · information, context and learning
+├── src/                                        shared Python code
+│   ├── __init__.py                             package initialisation
+│   ├── app_utils.py                            shared Streamlit helpers
+│   ├── data.py                                 download and load data
+│   ├── population.py                           population rules
+│   ├── charts.py                               shared figures
+│   └── logic/                                  axis calculations
+│       ├── __init__.py                         package initialisation
+│       ├── common.py                           shared calculations
+│       ├── dashboard.py                        dashboard indicators
+│       ├── axis1_profiles.py                   axis 1 · profiles
+│       ├── axis2_conditions.py                 axis 2 · work conditions
+│       ├── axis3_satisfaction.py               axis 3 · satisfaction
+│       ├── axis4_ease_difficulty.py            axis 4 · ease and difficulty
+│       └── axis5_information.py                axis 5 · information
 │
-├── notebooks/                   exploration and checks, one notebook per part; run them from top to bottom
-│   ├── 00_common_core.ipynb     shared frame, data checks, population, 2025 ↔ 2026 harmonisation, plan of the axes
-│   ├── axis_2_conditions.ipynb  axis 2: exploration, logic, tests, views, evidence table
-│   └── axis_5_information.ipynb axis 5: same structure
+├── notebooks/                                  analysis notebooks
+│   ├── 00_common_core.ipynb                    shared analysis
+│   ├── axis-4.ipynb                            axis 4 · ease and difficulty
+│   ├── axis_1_profiles.ipynb                   axis 1 · profiles
+│   ├── axis_2_conditions.ipynb                 axis 2 · work conditions
+│   ├── axis_3_satisfaction.ipynb               axis 3 · satisfaction
+│   └── axis_5_information.ipynb                axis 5 · information
 │
-├── data/                        survey files (CSV), created by scripts/download_data.py, never committed
-├── outputs/                     results written by the notebooks, never committed
-│   ├── core/                    outputs of 00_common_core
-│   └── axis_N/                  per axis: journal.csv, figure_*.png, evidence_axis_N.csv
-└── .venv/                       each member's virtual environment (Python and packages), never committed
+├── pages/                                      Streamlit pages
+│   ├── Axis_1_Profiles.py                      axis 1 page
+│   ├── Axis_2_Work_conditions.py               axis 2 page
+│   ├── Axis_3_Satisfaction.py                  axis 3 page
+│   ├── Axis_4_Ease_and_difficulty.py           axis 4 page
+│   └── Axis_5_Information.py                   axis 5 page
+│
+├── data/                                       downloaded survey data
+│   └── so_2026_results.csv                     2026 survey results
+├── outputs/                                    notebook outputs
+│   └── axis_1/                                 axis 1 outputs
+│       ├── figure_1.png                        first figure
+│       ├── figure_2.png                        second figure
+│       └── journal.csv                         analysis journal
 ```
-
-Planned, not created yet: `app.py` (home page of the Streamlit app), `pages/` (one Streamlit page per axis,
-e.g. `pages/5_Axis_5_Information.py`), `src/app_utils.py` (Streamlit helpers: data cache, shared filters,
-population banner), `docs/` (`ARCHITECTURE.md`, `HARMONISATION.md`), and the logic and notebooks of axes 1, 3 and 4.
 
 ## Where the rules live
 
@@ -79,11 +90,11 @@ No module in `src/` imports Streamlit: the notebooks and the app use the same co
 
 | Axis | Owner | Branch | Notebook | Logic | Page |
 |---|---|---|---|---|---|
-| 1 · Who are the developers | ... | `axis-1` | `notebooks/axis_1_profiles.ipynb` | `src/logic/axis1_profiles.py` | `pages/1_Axis_1_Profiles.py` |
-| 2 · Work conditions | ... | `axis-2` | `notebooks/axis_2_conditions.ipynb` | `src/logic/axis2_conditions.py` | `pages/2_Axis_2_Work_conditions.py` |
-| 3 · Satisfaction | ... | `axis-3` | `notebooks/axis_3_satisfaction.ipynb` | `src/logic/axis3_satisfaction.py` | `pages/3_Axis_3_Satisfaction.py` |
-| 4 · What helps, what hinders | ... | `axis-4` | `notebooks/axis_4_ease_difficulty.ipynb` | `src/logic/axis4_ease_difficulty.py` | `pages/4_Axis_4_Ease_and_difficulty.py` |
-| 5 · Information and learning | ... | `axis-5` | `notebooks/axis_5_information.ipynb` | `src/logic/axis5_information.py` | `pages/5_Axis_5_Information.py` |
+| 1 · Who are the developers | ... | `axis-1` | `notebooks/axis_1_profiles.ipynb` | `src/logic/axis1_profiles.py` | `pages/Axis_1_Profiles.py` |
+| 2 · Work conditions | ... | `axis-2` | `notebooks/axis_2_conditions.ipynb` | `src/logic/axis2_conditions.py` | `pages/Axis_2_Work_conditions.py` |
+| 3 · Satisfaction | ... | `axis-3` | `notebooks/axis_3_satisfaction.ipynb` | `src/logic/axis3_satisfaction.py` | `pages/Axis_3_Satisfaction.py` |
+| 4 · What helps, what hinders | ... | `axis-4` | `notebooks/axis-4.ipynb` | `src/logic/axis4_ease_difficulty.py` | `pages/Axis_4_Ease_and_difficulty.py` |
+| 5 · Information and learning | ... | `axis-5` | `notebooks/axis_5_information.ipynb` | `src/logic/axis5_information.py` | `pages/Axis_5_Information.py` |
 
 ## Working with Git
 
@@ -95,7 +106,7 @@ No module in `src/` imports Streamlit: the notebooks and the app use the same co
 git switch main && git pull
 git switch -c axis-3
 # work on notebooks/axis_3_…, src/logic/axis3_…, pages/3_…
-git add notebooks/axis_3_satisfaction.ipynb src/logic/axis3_satisfaction.py pages/3_Axis_3_Satisfaction.py
+git add notebooks/axis_3_satisfaction.ipynb src/logic/axis3_satisfaction.py pages/Axis_3_Satisfaction.py
 git commit -m "Axis 3: satisfaction by work setting"
 git push -u origin axis-3
 ```
@@ -278,13 +289,21 @@ Select the kernel **Python (dataviz-so)** and run each notebook from top to bott
 All Cells*), in this order:
 
 1. `notebooks/00_common_core.ipynb`: frame, data checks, population, 2025 ↔ 2026 harmonisation.
-2. `notebooks/axis_2_conditions.ipynb`: axis 2, work conditions.
+2. `notebooks/axis_1_profiles.ipynb`: axis 1, developer profiles.
+3. `notebooks/axis_2_conditions.ipynb`: axis 2, work conditions.
+4. `notebooks/axis_3_satisfaction.ipynb`: axis 3, satisfaction.
+5. `notebooks/axis-4.ipynb`: axis 4, ease and difficulty.
+6. `notebooks/axis_5_information.ipynb`: axis 5, information and learning.
 
 To re-run them without the interface, which is the check to do before every merge:
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace notebooks/00_common_core.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/axis_1_profiles.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/axis_2_conditions.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/axis_3_satisfaction.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/axis-4.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/axis_5_information.ipynb
 ```
 
 The notebooks find the project root by themselves (they work when started from the root or from `notebooks/`).
@@ -298,7 +317,7 @@ They write their outputs, never committed, into `outputs/`:
 The results are deterministic: no sampling and no random step, so the same data and the same code give the same
 tables and figures.
 
-### 4 · Run the app *(once `app.py` exists)*
+### 4 · Run the app
 
 ```bash
 streamlit run app.py
