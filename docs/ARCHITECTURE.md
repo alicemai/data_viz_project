@@ -9,7 +9,7 @@ flowchart LR
     subgraph CORE["Common core, built together (main)"]
         D["Data<br/>2026 survey<br/>(+ 2025, optional)<br/><i>src/data.py</i>"] --> L["Loading<br/>cached, @st.cache_data<br/><i>src/app_utils.py</i>"]
         L --> P["Population<br/>defined, harmonised if 2025<br/><i>src/population.py</i>"]
-        P --> S["Shared logic<br/>no Streamlit inside<br/><i>src/logic/common.py · src/charts.py</i>"]
+        P --> S["Shared logic<br/>no Streamlit inside<br/><i>src/logic/common.py - src/charts.py</i>"]
         SS["Session data: filters and choices kept in st.session_state<br/><i>src/app_utils.py</i>"]
     end
     CORE --> M["Main dashboard<br/>the message for the sponsor<br/><i>app.py</i>"]
@@ -28,7 +28,7 @@ Until an axis is merged into `main`, the dashboard shows it as *coming soon*: `m
 ```
 app.py                         main dashboard (message, KPIs, links to the axes)
 pages/
-  1_Axis_1_Profiles.py         axis 1 · views and filters
+  1_Axis_1_Profiles.py         axis 1 - views and filters
   2_Axis_2_Work_conditions.py  axis 2
   3_Axis_3_Satisfaction.py     axis 3
   4_Axis_4_Ease_and_difficulty.py  axis 4
@@ -61,11 +61,11 @@ docs/                          this file, HARMONISATION.md
 | Hide small groups | `src/population.py`, `src/logic/common.py`, `src/charts.py` | `MIN_N`, `mean_by` (`enough_n`), hatched bars |
 | Harmonise 2025 | `src/population.py` | `harmonise_2025`, `harmonise_icorpm` |
 | Main dashboard | `app.py`, `src/logic/dashboard.py` | `satisfaction_summary`, `esn_vs_others`, `satisfaction_by_context` |
-| Axis 1 · profiles | `src/logic/axis1_profiles.py`, `pages/1_…` | `top_roles`, `experience_distribution`, `satisfaction_by_profile` |
-| Axis 2 · conditions | `src/logic/axis2_conditions.py`, `pages/2_…` | `setting_distribution`, `esn_share`, `setting_esn_vs_others` |
-| Axis 3 · satisfaction | `src/logic/axis3_satisfaction.py`, `pages/3_…` | `satisfaction_by`, `esn_vs_others`, `compare_years` |
-| Axis 4 · ease and difficulty | `src/logic/axis4_ease_difficulty.py`, `pages/4_…` | `difficulty_factors`, `difficulty_low_vs_high`, `ai_role` |
-| Axis 5 · information | `src/logic/axis5_information.py`, `pages/5_…` | `satisfaction_by_context`, `context_problems`, `hours_looking_for_information` |
+| Axis 1 - profiles | `src/logic/axis1_profiles.py`, `pages/1_…` | `top_roles`, `experience_distribution`, `satisfaction_by_profile` |
+| Axis 2 - conditions | `src/logic/axis2_conditions.py`, `pages/2_…` | `setting_distribution`, `esn_share`, `setting_esn_vs_others` |
+| Axis 3 - satisfaction | `src/logic/axis3_satisfaction.py`, `pages/3_…` | `satisfaction_by`, `esn_vs_others`, `compare_years` |
+| Axis 4 - ease and difficulty | `src/logic/axis4_ease_difficulty.py`, `pages/4_…` | `difficulty_factors`, `difficulty_low_vs_high`, `ai_role` |
+| Axis 5 - information | `src/logic/axis5_information.py`, `pages/5_…` | `satisfaction_by_context`, `context_problems`, `hours_looking_for_information` |
 
 ## Data flow
 
@@ -74,7 +74,7 @@ GitHub archive (StackExchange/Survey)
   └─ src.data.fetch()                 → data/so_2026_results.csv (checksum checked, never committed)
       └─ src.data.load_survey()       → DataFrame, only the columns in COLUMNS_2026
           └─ src.population.build_population(scope, employment)
-                                      → France / Europe / World · employed or freelance · JobSat answered
+                                      → France / Europe / World - employed or freelance - JobSat answered
                                       → + derived columns: setting, org_size, experience, is_esn, low_sat
               └─ src.logic.axisN.*()  → tables with their count (n) and n_answered
                   └─ src.charts.*()   → matplotlib figure, title that claims, population caption
