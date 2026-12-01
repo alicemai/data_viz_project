@@ -125,11 +125,11 @@ No module in `src/` imports Streamlit, except `src/app_utils.py`: the notebooks 
 
 | Axis | Owner | Branch | Notebook | Logic | Page |
 |---|---|---|---|---|---|
-| 1: Who are the developers | ... | `axis-1` | `notebooks/axis_1_profiles.ipynb` | `src/logic/axis1_profiles.py` | `pages/Axis_1_Profiles.py` |
-| 2: Work conditions | ... | `axis-2` | `notebooks/axis_2_conditions.ipynb` | `src/logic/axis2_conditions.py` | `pages/Axis_2_Work_conditions.py` |
-| 3: Satisfaction | ... | `axis-3` | `notebooks/axis_3_satisfaction.ipynb` | `src/logic/axis3_satisfaction.py` | `pages/Axis_3_Satisfaction.py` |
-| 4: What helps, what hinders | ... | `axis-4` | `notebooks/axis-4.ipynb` | `src/logic/axis4_ease_difficulty.py` | `pages/Axis_4_Ease_and_difficulty.py` |
-| 5: Information and learning | ... | `axis-5` | `notebooks/axis_5_information.ipynb` | `src/logic/axis5_information.py` | `pages/Axis_5_Information.py` |
+| 1: Who are the developers | Maëlle | `axis-1` | `notebooks/axis_1_profiles.ipynb` | `src/logic/axis1_profiles.py` | `pages/Axis_1_Profiles.py` |
+| 2: Work conditions | Eléna | `axis-2` | `notebooks/axis_2_conditions.ipynb` | `src/logic/axis2_conditions.py` | `pages/Axis_2_Work_conditions.py` |
+| 3: Satisfaction | Emile | `axis-3` | `notebooks/axis_3_satisfaction.ipynb` | `src/logic/axis3_satisfaction.py` | `pages/Axis_3_Satisfaction.py` |
+| 4: What helps, what hinders | Alice | `axis-4` | `notebooks/axis-4.ipynb` | `src/logic/axis4_ease_difficulty.py` | `pages/Axis_4_Ease_and_difficulty.py` |
+| 5: Information and learning | Grégoire | `axis-5` | `notebooks/axis_5_information.ipynb` | `src/logic/axis5_information.py` | `pages/Axis_5_Information.py` |
 
 ## Working with Git
 
