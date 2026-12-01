@@ -1,4 +1,4 @@
-"""Axis 1 · Who are the developers?"""
+"""Axis 1 - Who are the developers?"""
 
 import streamlit as st
 
@@ -6,12 +6,12 @@ from src import charts
 from src.app_utils import caption_for, get_population, population_banner, shared_filters, show_figure
 from src.logic import axis1_profiles as logic
 
-st.set_page_config(page_title="Axis 1 · Who are the developers", page_icon="👤", layout="wide")
+st.set_page_config(page_title="Axis 1 - Who are the developers", page_icon="👤", layout="wide")
 
 scope, employment = shared_filters()
 pop = get_population(2026, scope, employment)
 
-st.title("Axis 1 · Who are the developers?")
+st.title("Axis 1 - Who are the developers?")
 population_banner(pop)
 
 # Most common roles in the survey
