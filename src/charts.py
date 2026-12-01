@@ -8,8 +8,8 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
 
 GREY = "#B8BCC4"
-ACCENT = "#C2410C"
-INK = "#1F2937"
+ACCENT = "#1E40AF"
+INK = "#0F172A"
 
 
 def declutter(ax):
