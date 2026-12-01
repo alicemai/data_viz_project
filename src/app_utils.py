@@ -27,7 +27,7 @@ def load_2026():
 
 @st.cache_data(show_spinner="Loading the 2025 survey…")
 def load_2025():
-    """The 2025 answers, harmonised with 2026 (see docs/HARMONISATION.md)."""
+    """The 2025 answers, harmonised with 2026 by harmonise_2025 (src/population.py)."""
     return harmonise_2025(load_survey(2025, COLUMNS_2025))
 
 

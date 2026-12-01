@@ -1,7 +1,6 @@
 """Who enters the analysis: population, derived columns and 2025 harmonisation.
 
-No Streamlit in this module. Every rule written here is documented in docs/ARCHITECTURE.md
-and docs/HARMONISATION.md.
+No Streamlit in this module. Every rule written here is documented in docs/ARCHITECTURE.md.
 """
 import pandas as pd
 
@@ -120,7 +119,7 @@ def describe_population(year, scope="France", employment="Employed or freelance"
 
 
 # ---------------------------------------------------------------------------
-# 2025 → 2026 harmonisation (see docs/HARMONISATION.md)
+# 2025 → 2026 harmonisation
 # ---------------------------------------------------------------------------
 ICORPM_2026_TO_COMMON = {
     "Individual contributor": "Individual contributor",

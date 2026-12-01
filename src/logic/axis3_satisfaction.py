@@ -24,7 +24,7 @@ def complacency_drivers(df):
 
 
 def compare_years(pop_2025, pop_2026, col=None):
-    """Satisfaction 2025 vs 2026, overall or by a harmonised column (see docs/HARMONISATION.md)."""
+    """Satisfaction 2025 vs 2026, overall or by a column harmonised by harmonise_2025."""
     data = pd.concat([pop_2025.assign(year=2025), pop_2026.assign(year=2026)])
     if col is None:
         return mean_by(data, "year")
