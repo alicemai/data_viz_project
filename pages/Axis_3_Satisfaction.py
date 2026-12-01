@@ -1,15 +1,15 @@
-"""Axis 3 · Satisfaction. Owner: Emile (branch axis-3)"""
+"""Axis 3 - Satisfaction. Owner: Emile (branch axis-3)"""
 import streamlit as st
 
 from src import charts
 from src.app_utils import caption_for, get_population, population_banner, shared_filters, show_figure
 from src.logic import axis3_satisfaction as logic
 
-st.set_page_config(page_title="Axis 3 · Satisfaction", page_icon="🙂", layout="wide")
+st.set_page_config(page_title="Axis 3 - Satisfaction", page_icon="🙂", layout="wide")
 scope, employment = shared_filters()
 pop = get_population(2026, scope, employment)
 
-st.title("Axis 3 · Satisfaction")
+st.title("Axis 3 - Satisfaction")
 population_banner(pop)
 
 summary = logic.satisfaction_summary(pop)
@@ -36,8 +36,8 @@ if st.toggle("Compare with 2025", key="axis3_compare"):
     years = logic.compare_years(pop25, pop)
     years.index = years.index.astype(str)
     show_figure(charts.bars_by_group(years, "Satisfaction 2025 vs 2026",
-                                     f"Stack Overflow Developer Survey 2025 and 2026 · same population rules · "
-                                     f"n = {years.loc['2025', 'n']:,} (2025), {years.loc['2026', 'n']:,} (2026) · "
+                                     f"Stack Overflow Developer Survey 2025 and 2026 - same population rules - "
+                                     f"n = {years.loc['2025', 'n']:,} (2025), {years.loc['2026', 'n']:,} (2026) - "
                                      "self-selected respondents: a change of respondents can move the mean"))
 
 st.markdown("**So what?** Satisfaction is fairly high (about 7 out of 10), but one respondent in five gives 5 or less, "
