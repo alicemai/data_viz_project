@@ -11,9 +11,9 @@ Final project, ECE Data Visualisation. Group of five.
 | Part | Status |
 |---|---|
 | Common core: `src/data.py`, `src/population.py`, `src/logic/common.py`, `src/charts.py`, `notebooks/00_common_core.ipynb` | done |
-| Axes 1, 2, 3, 4, 5: notebooks, logic and Streamlit pages | files present; validation and integration in progress |
-| Streamlit app: `app.py`, `pages/`, `src/app_utils.py` | app files present; integration in progress |
-| Documentation: `docs/ARCHITECTURE.md`, `docs/HARMONISATION.md` | to do |
+| Axes 1, 2, 3, 4, 5: notebooks, logic and Streamlit pages | files present; validation and integration done |
+| Streamlit app: `app.py`, `pages/`, `src/app_utils.py` | app files present; integration done |
+| Documentation: `docs/ARCHITECTURE.md`| files present |
 
 ## Project structure
 
@@ -38,19 +38,19 @@ data_viz_project/
 │       ├── __init__.py                         package initialisation
 │       ├── common.py                           shared calculations
 │       ├── dashboard.py                        dashboard indicators
-│       ├── axis1_profiles.py                   axis 1 · profiles
-│       ├── axis2_conditions.py                 axis 2 · work conditions
-│       ├── axis3_satisfaction.py               axis 3 · satisfaction
-│       ├── axis4_ease_difficulty.py            axis 4 · ease and difficulty
-│       └── axis5_information.py                axis 5 · information
+│       ├── axis1_profiles.py                   axis 1 - profiles
+│       ├── axis2_conditions.py                 axis 2 - work conditions
+│       ├── axis3_satisfaction.py               axis 3 - satisfaction
+│       ├── axis4_ease_difficulty.py            axis 4 - ease and difficulty
+│       └── axis5_information.py                axis 5 - information
 │
 ├── notebooks/                                  analysis notebooks
 │   ├── 00_common_core.ipynb                    shared analysis
-│   ├── axis-4.ipynb                            axis 4 · ease and difficulty
-│   ├── axis_1_profiles.ipynb                   axis 1 · profiles
-│   ├── axis_2_conditions.ipynb                 axis 2 · work conditions
-│   ├── axis_3_satisfaction.ipynb               axis 3 · satisfaction
-│   └── axis_5_information.ipynb                axis 5 · information
+│   ├── axis-4.ipynb                            axis 4 - ease and difficulty
+│   ├── axis_1_profiles.ipynb                   axis 1 - profiles
+│   ├── axis_2_conditions.ipynb                 axis 2 - work conditions
+│   ├── axis_3_satisfaction.ipynb               axis 3 - satisfaction
+│   └── axis_5_information.ipynb                axis 5 - information
 │
 ├── pages/                                      Streamlit pages
 │   ├── Axis_1_Profiles.py                      axis 1 page
@@ -90,11 +90,11 @@ No module in `src/` imports Streamlit: the notebooks and the app use the same co
 
 | Axis | Owner | Branch | Notebook | Logic | Page |
 |---|---|---|---|---|---|
-| 1 · Who are the developers | ... | `axis-1` | `notebooks/axis_1_profiles.ipynb` | `src/logic/axis1_profiles.py` | `pages/Axis_1_Profiles.py` |
-| 2 · Work conditions | ... | `axis-2` | `notebooks/axis_2_conditions.ipynb` | `src/logic/axis2_conditions.py` | `pages/Axis_2_Work_conditions.py` |
-| 3 · Satisfaction | ... | `axis-3` | `notebooks/axis_3_satisfaction.ipynb` | `src/logic/axis3_satisfaction.py` | `pages/Axis_3_Satisfaction.py` |
-| 4 · What helps, what hinders | ... | `axis-4` | `notebooks/axis-4.ipynb` | `src/logic/axis4_ease_difficulty.py` | `pages/Axis_4_Ease_and_difficulty.py` |
-| 5 · Information and learning | ... | `axis-5` | `notebooks/axis_5_information.ipynb` | `src/logic/axis5_information.py` | `pages/Axis_5_Information.py` |
+| 1 - Who are the developers | ... | `axis-1` | `notebooks/axis_1_profiles.ipynb` | `src/logic/axis1_profiles.py` | `pages/Axis_1_Profiles.py` |
+| 2 - Work conditions | ... | `axis-2` | `notebooks/axis_2_conditions.ipynb` | `src/logic/axis2_conditions.py` | `pages/Axis_2_Work_conditions.py` |
+| 3 - Satisfaction | ... | `axis-3` | `notebooks/axis_3_satisfaction.ipynb` | `src/logic/axis3_satisfaction.py` | `pages/Axis_3_Satisfaction.py` |
+| 4 - What helps, what hinders | ... | `axis-4` | `notebooks/axis-4.ipynb` | `src/logic/axis4_ease_difficulty.py` | `pages/Axis_4_Ease_and_difficulty.py` |
+| 5 - Information and learning | ... | `axis-5` | `notebooks/axis_5_information.ipynb` | `src/logic/axis5_information.py` | `pages/Axis_5_Information.py` |
 
 ## Working with Git
 
@@ -122,13 +122,13 @@ in the app describe the respondents, not all developers.
 
 ## Reproduce the results from a fresh clone
 
-### 1 · Set up your machine
+### 1 - Set up your machine
 
 You need **Python 3.11 or later**, **Git**, an internet connection for the first data download (about 265 MB) and
 a few GB of free disk space. The project is developed on **Windows with WSL 2 (Ubuntu)**: that is the recommended
 setup on Windows. macOS and Linux users can skip to step 1.2.
 
-#### 1.1 · Windows: install WSL 2 and Ubuntu
+#### 1.1 - Windows: install WSL 2 and Ubuntu
 
 WSL (Windows Subsystem for Linux) runs a real Ubuntu inside Windows, so every command of this README works as
 written.
@@ -157,7 +157,7 @@ From now on, **every command is typed in the Ubuntu terminal**, not in PowerShel
 > disk are much slower to read from WSL (the data are 265 MB) and can get Windows line endings. From Windows, the
 > Linux files are visible in the Explorer under `\\wsl$\Ubuntu\home\<you>`.
 
-#### 1.2 · Install Python and Git
+#### 1.2 - Install Python and Git
 
 **Ubuntu / WSL / Debian:**
 
@@ -184,7 +184,7 @@ Cloning the repository works without logging in. To **push** your branch, log in
 the GitHub CLI: `sudo apt install -y gh` then `gh auth login` (choose *GitHub.com → HTTPS → Login with a web
 browser*).
 
-#### 1.3 · Clone the repository
+#### 1.3 - Clone the repository
 
 ```bash
 mkdir -p ~/projets && cd ~/projets
@@ -192,7 +192,7 @@ git clone https://github.com/alicemai/data_viz_project.git
 cd data_viz_project
 ```
 
-#### 1.4 · Create the virtual environment (`.venv`)
+#### 1.4 - Create the virtual environment (`.venv`)
 
 The virtual environment keeps the project's packages apart from the system Python. It lives in the `.venv/`
 folder of the project and is **never committed** (it is in `.gitignore`): each member creates their own.
@@ -217,7 +217,7 @@ Good habits:
 - When a member adds a package to `requirements.txt`, run `pip install -r requirements.txt` again after `git pull`.
 - If the environment is broken, delete it and start step 1.4 again: `deactivate; rm -rf .venv`.
 
-#### 1.5 · Editor: VS Code (optional, recommended)
+#### 1.5 - Editor: VS Code (optional, recommended)
 
 1. On Windows, install [VS Code](https://code.visualstudio.com) and its **WSL** extension, then from the Ubuntu
    terminal, in the project folder, run `code .`: VS Code opens the project inside WSL.
@@ -225,7 +225,7 @@ Good habits:
 3. `Ctrl+Shift+P` → *Python: Select Interpreter* → choose `./.venv/bin/python`. In a notebook, click
    *Select Kernel* (top right) and choose the same `.venv`.
 
-#### 1.6 · Without WSL: native Windows (fallback)
+#### 1.6 - Without WSL: native Windows (fallback)
 
 Install Python from [python.org](https://www.python.org/downloads/) (tick **Add python.exe to PATH**) and
 [Git for Windows](https://git-scm.com/download/win), then in PowerShell:
@@ -241,7 +241,7 @@ pip install -r requirements.txt
 
 The other commands of this README are the same, with `\` instead of `/` in paths.
 
-#### 1.7 · Common problems
+#### 1.7 - Common problems
 
 | Message | Fix |
 |---|---|
@@ -252,7 +252,7 @@ The other commands of this README are the same, with `\` instead of `/` in paths
 | Very slow loading of the data | the project is under `/mnt/c/…`: clone it again under `~/` |
 | `wsl --install` shows the help text only | WSL is already installed: run `wsl --install -d Ubuntu` |
 
-### 2 · Download the data
+### 2 - Download the data
 
 ```bash
 python scripts/download_data.py --with-2025     # with the .venv activated
@@ -275,7 +275,7 @@ match is deleted and the script stops: everyone in the group therefore works on 
 not downloaded again, only checked. The notebooks also call the same check (`load_survey` → `fetch`), so a missing
 file is downloaded on first use.
 
-### 3 · Run the notebooks
+### 3 - Run the notebooks
 
 With the `.venv` activated, register it as a Jupyter kernel once, then open Jupyter from the project root
 (in WSL, open the `http://localhost:8888/lab?token=…` link it prints in your Windows browser):
@@ -317,7 +317,7 @@ They write their outputs, never committed, into `outputs/`:
 The results are deterministic: no sampling and no random step, so the same data and the same code give the same
 tables and figures.
 
-### 4 · Run the app
+### 4 - Run the app
 
 ```bash
 streamlit run app.py
