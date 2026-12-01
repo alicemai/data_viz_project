@@ -75,7 +75,7 @@ with right:
         ),
     )
 
-    # Education labels are longer than the other profiles
+    # Rotate labels to make education categories easier to read
     if profile == "Education":
         for label in fig.axes[0].get_xticklabels():
             label.set_rotation(35)
