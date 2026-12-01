@@ -76,5 +76,4 @@ with st.expander("Method and limits"):
         "question (0 to 10). The count is shown above every figure.\n"
         "- **Self-selection**: respondents chose to answer an online survey; shares describe them, "
         "not all developers.\n"
-        "- **Associations, not causes**: these data are observational.\n"
-        "- **2025 comparisons** rely on the harmonisation written in `docs/HARMONISATION.md`.")
+        "- **Associations, not causes**: these data are observational.\n")
