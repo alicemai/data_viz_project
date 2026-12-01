@@ -19,12 +19,13 @@ st.title("Developers at work: what an ESN can act on")
 st.caption("For the HR director of an IT services company (ESN) of 3,000 people · Stack Overflow Developer Survey 2026")
 
 # ---------------------------------------------------------------------------
-# The message (group): one sentence, a claim, written once the axes are explored
+# The message (group): the synthesis of notebooks/00_common_core.ipynb, written once the axes are explored
 # ---------------------------------------------------------------------------
-st.subheader("Provisional message, to be confirmed by the five axes")
-st.markdown("> **Developers who often discover important context too late are clearly less satisfied; "
-            "ESN respondents are less satisfied than the others. Getting the right information to developers "
-            "is an organisational lever that an ESN controls.**")
+st.subheader("The message")
+st.markdown("> **One French developer in five rates their job satisfaction 5/10 or lower. This dissatisfaction is "
+            "driven less by who developers are than by how their work is organised: those who often receive context "
+            "too late are twice as likely to be dissatisfied, and the share rises to 29% in IT services companies "
+            "(vs 18% elsewhere). These are levers an ESN directly controls.**")
 
 population_banner(pop)
 
@@ -77,4 +78,4 @@ with st.expander("Method and limits"):
         "- **Self-selection**: respondents chose to answer an online survey; shares describe them, "
         "not all developers.\n"
         "- **Associations, not causes**: these data are observational.\n"
-        "- **2025 comparisons** rely on the harmonisation written in `docs/HARMONISATION.md`.")
+        "- **2025 comparisons** rely on the harmonisation coded in `harmonise_2025` (`src/population.py`).")

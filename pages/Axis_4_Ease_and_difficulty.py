@@ -21,12 +21,12 @@ show_figure(charts.barh_shares(table, f"What made the job {kind.lower()} in the 
 
 st.subheader("Was AI a reason?")
 ai = logic.ai_role(pop, "difficulty" if kind == "Harder" else "ease")
-ai = ai[ai["n"] >= 30]
 if len(ai):
+    # Factors chosen by fewer than MIN_N respondents are drawn hatched by src/charts.py
     show_figure(charts.barh_shares(ai, "Share who say AI was a reason, for the factor they chose",
-                                   caption_for(int(ai["n"].sum()), note="factors with at least 30 respondents"),
+                                   caption_for(int(ai["n"].sum()), note="n = respondents who chose the factor"),
                                    value="share AI a reason"))
 else:
-    st.warning("Fewer than 30 respondents for every factor: widen the population.")
+    st.warning("No respondent answered this question in the selection: widen the population.")
 
 st.markdown("**So what?** What makes developers' jobs harder is mostly how work is organised (not enough time or staff, unclear priorities, inefficient processes) more than the technology itself, and about a third of those who name these problems link them to AI, so clear priorities and enough capacity should come before, or alongside, any AI rollout.")
