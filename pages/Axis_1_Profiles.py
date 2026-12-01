@@ -14,7 +14,7 @@ pop = get_population(2026, scope, employment)
 st.title("Axis 1 - Who are the developers?")
 population_banner(pop)
 
-# Most common roles in the survey
+# Most common roles
 roles = logic.top_roles(pop)
 
 show_figure(
@@ -26,6 +26,7 @@ show_figure(
     )
 )
 
+# Profile selected by the user
 PROFILES = {
     "Experience": "experience",
     "Age": "Age",
@@ -52,6 +53,7 @@ table = {
 
 sat = logic.satisfaction_by_profile(pop, col)
 
+# Profile overview
 left, right = st.columns(2)
 
 with left:
@@ -64,20 +66,33 @@ with left:
     )
 
 with right:
-    show_figure(
-        charts.bars_by_group(
-            sat,
-            f"Satisfaction by {profile.lower()}",
-            caption_for(
-                sat.attrs["n_answered"],
-                note="hatched: fewer than 30 respondents",
-            ),
-        )
+    fig = charts.bars_by_group(
+        sat,
+        f"Satisfaction by {profile.lower()}",
+        caption_for(
+            sat.attrs["n_answered"],
+            note="hatched: fewer than 30 respondents",
+        ),
     )
-    if (sat["n"] < 30).any():
-            st.warning("⚠️ Some groups have fewer than 30 respondents. Hatched bars should be interpreted with caution.")
-    
 
+    # Education labels are longer than the other profiles
+    if profile == "Education":
+        for label in fig.axes[0].get_xticklabels():
+            label.set_rotation(35)
+            label.set_ha("right")
+
+        fig.set_size_inches(9, 5.5)
+
+    show_figure(fig)
+
+    # Warning for small groups
+    if (sat["n"] < 30).any():
+        st.warning(
+            "⚠️ Some groups have fewer than 30 respondents. "
+            "Hatched bars should be interpreted with caution."
+        )
+
+# Main takeaway
 st.markdown(
     "**So what?** Full-stack developers are the largest group in the survey. "
     "Developers with more experience tend to report higher satisfaction levels. "
