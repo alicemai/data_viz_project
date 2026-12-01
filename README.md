@@ -9,6 +9,8 @@ rates their job satisfaction 5/10 or lower. This dissatisfaction is driven less 
 their work is organised: those who often receive context too late are twice as likely to be dissatisfied, and the
 share rises to 29% in IT services companies (vs 18% elsewhere). These are levers an ESN directly controls.
 
+**Live app:** [datavizproject-group.streamlit.app](https://datavizproject-group.streamlit.app/)
+
 The technical architecture of the app (main features, files and functions, flow of the data, cache and session
 data) is described in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
