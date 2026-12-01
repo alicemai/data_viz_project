@@ -94,8 +94,8 @@ with right:
 
 # Main takeaway
 st.markdown(
-    "**So what?** Full-stack developers are the largest group in the survey. "
-    "Developers with more experience tend to report higher satisfaction levels. "
-    "Across all experience groups, full-stack developers report slightly lower satisfaction than other roles. "
-    "Overall, the results suggest that both experience and role are linked to developer satisfaction."
+    "**So what?** The survey population is not evenly distributed across profiles. "
+    "Full-stack developers are the largest group, and some categories are much more represented than others. "
+    "Satisfaction levels also vary across experience, education, age and gender groups. "
+    "Overall, the results suggest that both personal and professional characteristics are linked to developer satisfaction and should be considered when interpreting survey results."
 )
