@@ -33,8 +33,8 @@ The app opens in the browser at `http://localhost:8501`. Each step is detailed b
 | Part | Status |
 |---|---|
 | Common core: `src/data.py`, `src/population.py`, `src/logic/common.py`, `src/charts.py`, `notebooks/00_common_core.ipynb` | done |
-| Axes 1, 2, 3, 4, 5: notebooks, logic and Streamlit pages | files present; validation and integration in progress |
-| Streamlit app: `app.py`, `pages/`, `src/app_utils.py` | app files present; integration in progress |
+| Axes 1, 2, 3, 4, 5: notebooks, logic and Streamlit pages | files present; validation and integration done |
+| Streamlit app: `app.py`, `pages/`, `src/app_utils.py` | app files present; integration done |
 | Documentation: `README.md`, `docs/ARCHITECTURE.md` | written |
 
 ## Project structure
@@ -45,6 +45,9 @@ data_viz_project/
 ├── requirements.txt                            Python dependencies
 ├── .gitignore                                  ignored files
 ├── app.py                                      Streamlit entry point, main dashboard
+│
+├── .streamlit/
+│   └── config.toml                             theme of the app (colours shared with src/charts.py)
 │
 ├── docs/
 │   └── ARCHITECTURE.md                         technical architecture of the app

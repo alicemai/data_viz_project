@@ -10,8 +10,8 @@ from matplotlib.ticker import PercentFormatter
 from src.population import MIN_N
 
 GREY = "#B8BCC4"
-ACCENT = "#C2410C"
-INK = "#1F2937"
+ACCENT = "#1E40AF"
+INK = "#0F172A"
 SMALL_N_NOTE = f"hatched: fewer than {MIN_N} respondents, not a result"
 
 

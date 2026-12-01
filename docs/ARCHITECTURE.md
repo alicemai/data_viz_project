@@ -29,6 +29,7 @@ member on the branch `axis-N`. Until an axis is merged into `main`, the dashboar
 
 ```
 app.py                              main dashboard: message, key figures, links to the axes
+.streamlit/config.toml              theme of the app (same accent colour as src/charts.py)
 pages/
   Axis_1_Profiles.py                axis 1: who are the developers
   Axis_2_Work_conditions.py         axis 2: work conditions
